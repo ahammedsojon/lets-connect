@@ -115,6 +115,7 @@ class MessageController extends Controller
         //
     }
 
+
     /**
      * View messages.
      */
@@ -122,8 +123,7 @@ class MessageController extends Controller
     {
         try {
             $validator = Validator::make(request()->all(), [
-                'chat_id' => 'required|exists:chats,id',
-                'message_id' => 'required|exists:messages,id',
+                'chat_id' => 'required|exists:chats,id'
             ]);
             if ($validator->fails()) {
                 return response()->json([
@@ -133,9 +133,13 @@ class MessageController extends Controller
                 ], 422);
             }
             $validated = $validator->validated();
+            $chat = Chat::with('members')->find($validated['chat_id']);
+            if(!$chat){
+                return response()->json(["message" => "Chat was not found"], 404);
+            }
+
             UnreadMessage::where([
                 'chat_id' => $validated['chat_id'],
-                'message_id' => $validated['message_id'],
                 'user_id' => Auth::id()
             ])->delete();
 

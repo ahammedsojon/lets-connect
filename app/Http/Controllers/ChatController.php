@@ -162,42 +162,6 @@ class ChatController extends Controller
     }
 
     /**
-     * View messages.
-     */
-    public function view(Request $request)
-    {
-        try {
-            $validator = Validator::make(request()->all(), [
-                'chat_id' => 'required|exists:chats,id'
-            ]);
-            if ($validator->fails()) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Validation error',
-                    'errors' => $validator->errors()
-                ], 422);
-            }
-            $validated = $validator->validated();
-            UnreadMessage::where([
-                'chat_id' => $validated['chat_id'],
-                'user_id' => Auth::id()
-            ])->delete();
-
-            return response()->json([
-                'success' => true,
-                'message' => 'Message marked as read successfully.'
-            ], 200);
-
-        }catch (\Exception $exception){
-            return response()->json([
-                'success' => false,
-                'message' => 'Something went wrong with message view.',
-                'errors' => $exception->getMessage()
-            ], 500);
-        }
-    }
-
-    /**
      * Show the form for editing the specified resource.
      */
     public function edit(string $id)

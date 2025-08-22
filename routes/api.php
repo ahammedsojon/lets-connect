@@ -30,8 +30,8 @@ Route::group(['prefix' => 'auth', 'middleware' => 'web'], function () {
 
 // Chat api
 Route::group(['middleware' => 'web'], function () {
-    Route::post('chats/view', [ChatController::class, 'view']);
     Route::apiResource('chats', ChatController::class);
+    Route::post('messages/view', [MessageController::class, 'view']);
     Route::apiResource('messages', MessageController::class);
 });
 
